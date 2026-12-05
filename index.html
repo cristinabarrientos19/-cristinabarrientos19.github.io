@@ -1,362 +1,481 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Institución Educativa - Portal Web</title>
-  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d2b59">
+  <title>La Salle Bello | Portal Institucional</title>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --primary-blue: #0d2b59;
-      --secondary-blue: #16468e;
-      --accent-yellow: #f5a623;
-      --text-dark: #333333;
-      --white: #ffffff;
-      --light-bg: #f8f9fa;
+      --blue: #0d2b59;
+      --blue-light: #16468e;
+      --gold: #f5a623;
+      --white: #fff;
+      --background: #f4f6fa;
+      --text: #303b4a;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--light-bg);
-      color: var(--text-dark);
-      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
     }
 
-    /* 1. Header & Navegación */
     header {
-      background: var(--white);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
       position: sticky;
       top: 0;
       z-index: 1000;
+      background: white;
+      box-shadow: 0 3px 15px #00000012;
     }
 
     .nav-container {
-      max-width: 1300px;
-      margin: 0 auto;
+      max-width: 1350px;
+      margin: auto;
+      min-height: 85px;
+      padding: 12px 25px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 20px;
+      gap: 20px;
     }
 
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .logo {
       text-decoration: none;
+      color: var(--blue);
+      font-size: 29px;
+      font-weight: 900;
+      line-height: 1;
     }
 
-    .logo-text {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--primary-blue);
-      letter-spacing: -0.5px;
+    .logo span {
+      color: var(--gold);
     }
 
-    .logo-star {
-      color: var(--accent-yellow);
-      margin: 0 2px;
-    }
-
-    .logo-sub {
+    .logo small {
       display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #666;
+      font-size: 11px;
       text-align: right;
+      color: #777;
+      margin-top: 5px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .btn-pagos {
-      background-color: var(--primary-blue);
-      color: var(--white);
-      padding: 10px 16px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background-color 0.2s;
-    }
-
-    .btn-pagos:hover {
-      background-color: var(--secondary-blue);
+      gap: 22px;
     }
 
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 14px;
-      align-items: center;
+      gap: 18px;
     }
 
     .nav-links a {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
       text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 600;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      transition: color 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      transition: .2s;
     }
 
-    .nav-links a.active,
     .nav-links a:hover {
-      color: var(--accent-yellow);
+      color: var(--gold);
     }
 
-    /* 2. Hero Banner */
+    .payments {
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .payments:hover {
+      background: var(--blue-light);
+    }
+
     .hero {
-      position: relative;
-      min-height: 480px;
-      background: #111 url('[images.unsplash.com](https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop)') center/cover no-repeat;
+      min-height: 510px;
+      background:
+        linear-gradient(90deg, #0d2b59f5 0%, #0d2b59c9 45%, #0d2b5930 100%),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1800')
+        center/cover;
       display: flex;
       align-items: center;
-      overflow: hidden;
-    }
-
-    /* Curva decorativa azul/dorada del banner */
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, var(--primary-blue) 0%, var(--primary-blue) 38%, transparent 55%);
-      z-index: 1;
-    }
-
-    .hero-overlay::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 36%;
-      bottom: 0;
-      width: 14px;
-      background: var(--accent-yellow);
-      transform: skewX(-14deg);
+      position: relative;
     }
 
     .hero-content {
-      position: relative;
-      z-index: 2;
-      color: var(--white);
-      max-width: 1300px;
+      max-width: 1250px;
       width: 100%;
-      margin: 0 auto;
-      padding: 0 40px;
+      margin: auto;
+      padding: 50px 30px;
+      color: white;
     }
 
     .hero-tag {
-      font-size: 1.5rem;
-      font-weight: 300;
-      border-bottom: 2px solid var(--white);
-      display: inline-block;
-      margin-bottom: 15px;
-      padding-bottom: 4px;
-    }
-
-    .hero-title {
-      font-size: 3.5rem;
+      color: var(--gold);
       font-weight: 800;
-      line-height: 1.1;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+      letter-spacing: 4px;
+      margin-bottom: 18px;
     }
 
-    /* Indicador tipo carrusel */
-    .slider-arrow {
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--white);
-      font-size: 2rem;
-      z-index: 3;
-      cursor: pointer;
-      opacity: 0.8;
-      transition: opacity 0.2s;
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 75px);
+      line-height: 1.08;
+      max-width: 750px;
     }
 
-    .slider-arrow:hover {
-      opacity: 1;
+    .hero p {
+      margin-top: 20px;
+      font-size: 17px;
+      max-width: 550px;
+      line-height: 1.7;
     }
 
-    /* 3. Barra de Accesos Rápidos */
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 25px;
+      background: var(--gold);
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 6px;
+    }
+
     .quick-access {
-      background-color: var(--primary-blue);
-      border-top: 4px solid var(--accent-yellow);
-      padding: 25px 20px;
+      background: var(--blue);
+      border-top: 5px solid var(--gold);
+      padding: 35px 20px;
     }
 
     .access-container {
       max-width: 1200px;
-      margin: 0 auto;
+      margin: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
 
     .access-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      padding: 27px 15px;
+      border: 1px solid #ffffff50;
+      border-radius: 12px;
+      text-align: center;
+      color: white;
       text-decoration: none;
-      color: var(--white);
-      padding: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      border-radius: 40px;
-      background: rgba(255, 255, 255, 0.05);
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .access-card:hover {
-      transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.15);
-      border-color: var(--accent-yellow);
+      transition: .25s;
     }
 
     .access-card i {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 15px;
     }
 
     .access-card span {
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      text-align: center;
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
     }
 
-    /* 4. Botón Flotante de WhatsApp */
-    .whatsapp-btn {
+    .access-card:hover {
+      transform: translateY(-6px);
+      background: #ffffff15;
+      border-color: var(--gold);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 75px 25px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading span {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .section-heading h2 {
+      color: var(--blue);
+      font-size: 34px;
+      margin-top: 12px;
+    }
+
+    .section-heading p {
+      margin-top: 12px;
+      color: #718096;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px #00000009;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .info-card i {
+      font-size: 30px;
+      color: var(--blue-light);
+      margin-bottom: 20px;
+    }
+
+    .info-card h3 {
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .info-card a {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--blue-light);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #091d3a;
+      color: white;
+      padding: 35px 20px;
+      text-align: center;
+      line-height: 2;
+      font-size: 13px;
+    }
+
+    .whatsapp {
       position: fixed;
       bottom: 25px;
       right: 25px;
+      z-index: 1001;
       width: 60px;
       height: 60px;
-      background-color: #25d366;
-      color: var(--white);
+      background: #25d366;
+      color: white;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      z-index: 1000;
+      font-size: 31px;
       text-decoration: none;
-      transition: transform 0.2s;
+      box-shadow: 0 5px 18px #0004;
     }
 
-    .whatsapp-btn:hover {
-      transform: scale(1.1);
+    .whatsapp:hover {
+      transform: scale(1.08);
     }
 
-    /* Responsividad */
-    @media (max-width: 900px) {
+    @media(max-width: 1000px) {
       .nav-links {
-        display: none; /* En pantallas pequeñas se suele usar un menú hamburguesa */
-      }
-      .hero-overlay {
-        background: rgba(13, 43, 89, 0.85);
-      }
-      .hero-overlay::after {
         display: none;
       }
-      .hero-title {
-        font-size: 2.2rem;
+
+      .access-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 550px) {
+      .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        min-height: 400px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .access-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
       }
     }
   </style>
 </head>
+
 <body>
 
-  <!-- Navegación Superior -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo-area">
-        <div>
-          <span class="logo-text">La<span class="logo-star">★</span>Salle</span>
-          <span class="logo-sub">Bello</span>
-        </div>
+<header>
+  <div class="nav-container">
+
+    <a href="#" class="logo">
+      La<span>★</span>Salle
+      <small>Bello</small>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">INICIO</a></li>
+        <li><a href="#nosotros">NOSOTROS</a></li>
+        <li><a href="#coordinaciones">COORDINACIONES</a></li>
+        <li><a href="#circulares">CIRCULARES</a></li>
+        <li><a href="#biblioteca">BIBLIOTECA</a></li>
+        <li><a href="#contacto">CONTACTO</a></li>
+      </ul>
+
+      <a href="#pagos" class="payments">
+        <i class="fa-solid fa-credit-card"></i>
+        PAGOS EN LÍNEA
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">BIENVENIDOS</div>
+
+      <h1>Educación que transforma vidas</h1>
+
+      <p>
+        Una comunidad educativa comprometida con la formación
+        integral, los valores y la excelencia académica.
+      </p>
+
+      <a href="#nosotros" class="hero-button">
+        CONÓCENOS →
+      </a>
+    </div>
+  </section>
+
+  <section class="quick-access">
+    <div class="access-container">
+
+      <a href="#plataforma" class="access-card">
+        <i class="fa-solid fa-cloud"></i>
+        <span>PLATAFORMA</span>
       </a>
 
-      <nav>
-        <a href="#pagos" class="btn-pagos">
-          <i class="fa-solid fa-credit-card"></i> PAGOS EN LÍNEA <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
-        </a>
-        <ul class="nav-links">
-          <li><a href="#" class="active">INICIO</a></li>
-          <li><a href="#nosotros">¿QUIÉNES SOMOS? <i class="fa-solid fa-chevron-down"></i></a></li>
-          <li><a href="#coordinaciones">COORDINACIONES</a></li>
-          <li><a href="#circulares">CIRCULARES</a></li>
-          <li><a href="#inclusion">INCLUSIÓN</a></li>
-          <li><a href="#biblioteca">BIBLIOTECA</a></li>
-          <li><a href="#contacto">CONTÁCTENOS <i class="fa-solid fa-chevron-down"></i></a></li>
-          <li><a href="#politica">POLÍTICA TD</a></li>
-        </ul>
-      </nav>
+      <a href="#correo" class="access-card">
+        <i class="fa-solid fa-envelope"></i>
+        <span>CORREO</span>
+      </a>
+
+      <a href="#gestion" class="access-card">
+        <i class="fa-solid fa-diagram-project"></i>
+        <span>SISTEMA DE GESTIÓN</span>
+      </a>
+
+      <a href="#admisiones" class="access-card">
+        <i class="fa-solid fa-file-invoice-dollar"></i>
+        <span>ADMISIONES</span>
+      </a>
+
     </div>
-  </header>
+  </section>
 
-  <!-- Banner / Hero Principal -->
-  <main>
-    <section class="hero">
-      <div class="hero-overlay"></div>
-      
-      <div class="hero-content">
-        <p class="hero-tag">Propuesta</p>
-        <h1 class="hero-title">Costos<br>Educativos</h1>
-      </div>
+  <section class="section" id="nosotros">
 
-      <div class="slider-arrow">
-        <i class="fa-solid fa-chevron-right"></i>
-      </div>
-    </section>
+    <div class="section-heading">
+      <span>NUESTRA COMUNIDAD</span>
+      <h2>Un espacio para crecer</h2>
+      <p>Formación, acompañamiento y desarrollo integral.</p>
+    </div>
 
-    <!-- Barra de Accesos Rápidos Inferior -->
-    <section class="quick-access">
-      <div class="access-container">
-        <a href="#" class="access-card">
-          <i class="fa-solid fa-cloud"></i>
-          <span>Plataforma</span>
-        </a>
-        <a href="#" class="access-card">
-          <i class="fa-solid fa-envelope"></i>
-          <span>Correo</span>
-        </a>
-        <a href="#" class="access-card">
-          <i class="fa-solid fa-diagram-project"></i>
-          <span>Sistema de Gestión</span>
-        </a>
-        <a href="#" class="access-card">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-          <span>Admisiones</span>
-        </a>
-      </div>
-    </section>
-  </main>
+    <div class="info-grid">
 
-  <!-- Botón WhatsApp Flotante -->
-  <a href="[wa.me](https://wa.me/XXXXXXXXXX)" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
+      <article class="info-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>Formación académica</h3>
+        <p>
+          Un entorno orientado al aprendizaje y al desarrollo
+          de las capacidades de nuestros estudiantes.
+        </p>
+        <a href="#nosotros">CONOCER MÁS →</a>
+      </article>
+
+      <article class="info-card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Comunidad educativa</h3>
+        <p>
+          Una comunidad que promueve el respeto, la convivencia
+          y el trabajo colaborativo.
+        </p>
+        <a href="#contacto">CONOCER MÁS →</a>
+      </article>
+
+      <article class="info-card">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>Recursos educativos</h3>
+        <p>
+          Acceso a información y herramientas para acompañar
+          los procesos de aprendizaje.
+        </p>
+        <a href="#biblioteca">CONOCER MÁS →</a>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>LA SALLE BELLO</strong>
+  <p>Portal institucional · Propuesta de diseño</p>
+  <p>© 2026 · Todos los derechos reservados</p>
+</footer>
+
+<a href="https://wa.me/XXXXXXXXXX"
+   class="whatsapp"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contactar por WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
 
 </body>
 </html>
+```
